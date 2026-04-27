@@ -1,0 +1,9 @@
+Here is the already present code of a csv manager website that takes a csv and then displays it as observable proper data
+This is the old sheet structure
+I want to add a new one too
+So you will make the user seelct the new sheet and old sheet
+If someone selects thenew sheet then you will display it taking the following structures
+Column 1 is of question and  Question is written there, column 2 to 5 are of options(Displayed as Option A, B,C,D) and the option 6 is of correct answer displayed as (Correct Answer) with the options given there(A, B, C, D)
+Then there is the next column displayed as(Explanation)
+Then at last is difficulty level displayed as (Difficulty) having the difficulty levels displayed
+First read the already present code, make plan to display the new one with the same way and then let me know
