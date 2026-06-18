@@ -15,6 +15,13 @@
 
     <!-- 3. Babel for JSX -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script>
+        Babel.registerPreset('classic-react', {
+            presets: [
+                [Babel.availablePresets['react'], { runtime: 'classic' }]
+            ]
+        });
+    </script>
 
     <!-- 4. Framer Motion (UMD) -->
     <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
@@ -78,7 +85,7 @@
 <body class="selection-violet">
     <div id="root"></div>
 
-    <script type="text/babel">
+    <script type="text/babel" data-presets="classic-react">
         const { useState, useRef, useEffect } = React;
         const motion = window.Motion ? window.Motion.motion : ({ children, ...props }) => <div {...props}>{children}</div>;
         const AnimatePresence = window.Motion ? window.Motion.AnimatePresence : ({ children }) => <>{children}</>;
@@ -197,6 +204,12 @@
                 return rows;
             };
 
+            const getRowValue = (row, pattern, defaultValue = "") => {
+                const keys = Object.keys(row);
+                const matchedKey = keys.find(k => new RegExp(pattern, "i").test(k.trim()));
+                return matchedKey !== undefined ? row[matchedKey] : defaultValue;
+            };
+
             const handleFileUpload = (e) => {
                 const file = e.target.files[0];
                 if (!file) return;
@@ -219,15 +232,21 @@
                         let mappedQuiz;
                         if (sheetFormat === 'new') {
                             mappedQuiz = rows.map((row, i) => {
-                                const question    = row["Question"] || "";
-                                const optionA     = row["Option A"] || "";
-                                const optionB     = row["Option B"] || "";
-                                const optionC     = row["Option C"] || "";
-                                const optionD     = row["Option D"] || "";
-                                const correctAns  = (row["Correct Answer"] || "").trim().toUpperCase();
-                                const explanation = row["Explanation"] || "";
-                                const difficulty  = row["Difficulty"] || "Standard";
-                                const correctIdx  = { A: 0, B: 1, C: 2, D: 3 }[correctAns] ?? 0;
+                                const question    = getRowValue(row, "^question$", "");
+                                const optionA     = getRowValue(row, "^option[\\s-_]*a$", "");
+                                const optionB     = getRowValue(row, "^option[\\s-_]*b$", "");
+                                const optionC     = getRowValue(row, "^option[\\s-_]*c$", "");
+                                const optionD     = getRowValue(row, "^option[\\s-_]*d$", "");
+                                const correctAns  = getRowValue(row, "^(correct[\\s-_]*answer|correct[\\s-_]*ans)$", "").trim().toUpperCase();
+                                const explanation = getRowValue(row, "^explanation$", "");
+                                const difficulty  = getRowValue(row, "^difficulty$", "Standard");
+                                
+                                let correctIdx = { A: 0, B: 1, C: 2, D: 3 }[correctAns];
+                                if (correctIdx === undefined) {
+                                    const parsedNum = parseInt(correctAns);
+                                    correctIdx = isNaN(parsedNum) ? 0 : parsedNum - 1;
+                                }
+
                                 return {
                                     id: i,
                                     title: `Question ${i + 1}`,
@@ -241,27 +260,32 @@
                                     msgIncorrect: "",
                                     materials: ""
                                 };
-                            }).filter(item => item.prompt);
+                             }).filter(item => item.prompt);
                         } else {
                             mappedQuiz = rows.map((row, i) => {
-                                const correctIdxNum = parseInt(row["Answer"]);
+                                const correctIdxNum = parseInt(getRowValue(row, "^answer$", ""));
                                 return {
                                     id: i,
-                                    title: row["Title"] || `Question ${i + 1}`,
-                                    quizHeading: row["Quiz title"] || "Assessment Batch",
-                                    difficulty: row["Category"] || "Standard",
-                                    prompt: row["Question text"] || "",
-                                    choices: [row["Answer 1"] || "", row["Answer 2"] || "", row["Answer 3"] || "", row["Answer 4"] || ""],
+                                    title: getRowValue(row, "^(title|question[\\s-_]*title)$", `Question ${i + 1}`),
+                                    quizHeading: getRowValue(row, "^(quiz[\\s-_]*title|quiz[\\s-_]*heading)$", "Assessment Batch"),
+                                    difficulty: getRowValue(row, "^(category|genre|type)$", "Standard"),
+                                    prompt: getRowValue(row, "^(question[\\s-_]*text|question|prompt)$", ""),
+                                    choices: [
+                                        getRowValue(row, "^answer[\\s-_]*1$", ""),
+                                        getRowValue(row, "^answer[\\s-_]*2$", ""),
+                                        getRowValue(row, "^answer[\\s-_]*3$", ""),
+                                        getRowValue(row, "^answer[\\s-_]*4$", "")
+                                    ],
                                     choicePoints: [
-                                        parseFloat(row["Point 1"]) || 0,
-                                        parseFloat(row["Point 2"]) || 0,
-                                        parseFloat(row["Point 3"]) || 0,
-                                        parseFloat(row["Point 4"]) || 0
+                                        parseFloat(getRowValue(row, "^point[\\s-_]*1$", "0")) || 0,
+                                        parseFloat(getRowValue(row, "^point[\\s-_]*2$", "0")) || 0,
+                                        parseFloat(getRowValue(row, "^point[\\s-_]*3$", "0")) || 0,
+                                        parseFloat(getRowValue(row, "^point[\\s-_]*4$", "0")) || 0
                                     ],
                                     correctIdx: isNaN(correctIdxNum) ? 0 : correctIdxNum - 1,
-                                    msgCorrect: row["Message with correct answer"] || "",
-                                    msgIncorrect: row["Message with incorrect answer"] || "",
-                                    materials: row["Materials"] || ""
+                                    msgCorrect: getRowValue(row, "^(message[\\s-_]*with[\\s-_]*correct[\\s-_]*answer|correct[\\s-_]*msg|msg[\\s-_]*correct)$", ""),
+                                    msgIncorrect: getRowValue(row, "^(message[\\s-_]*with[\\s-_]*incorrect[\\s-_]*answer|incorrect[\\s-_]*msg|msg[\\s-_]*incorrect)$", ""),
+                                    materials: getRowValue(row, "^(materials|material|resource|resources)$", "")
                                 };
                             }).filter(item => item.prompt);
                         }
