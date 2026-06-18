@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OmniSync Elite Assessment Hub</title>
+    <title>SyncSheet Assessment Hub</title>
 
     <!-- 1. Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -30,23 +30,23 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
         body {
             font-family: 'Inter', sans-serif;
             margin: 0;
             padding: 0;
             overflow-x: hidden;
-            background-color: #030303;
+            background-color: #0b0f19;
             color: #ffffff;
         }
 
-        .shadow-glow {
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.25);
+        .shadow-stripe {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.05);
         }
 
-        .selection-violet::selection {
-            background: rgba(139, 92, 246, 0.3);
+        .selection-indigo::selection {
+            background: rgba(99, 91, 255, 0.25);
             color: white;
         }
 
@@ -62,16 +62,16 @@
         }
 
         ::-webkit-scrollbar-track {
-            background: #050505;
+            background: #0b0f19;
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #4c1d95;
+            background: #635bff;
             border-radius: 10px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #7c3aed;
+            background: #564dc2;
         }
 
         @media (max-width: 640px) {
@@ -82,7 +82,7 @@
     </style>
 </head>
 
-<body class="selection-violet">
+<body class="selection-indigo">
     <div id="root"></div>
 
     <script type="text/babel" data-presets="classic-react">
@@ -131,19 +131,10 @@
         const CinematicBackground = ({ theme }) => {
             const isDark = theme === 'dark';
             return (
-                <div className={`fixed inset-0 -z-10 overflow-hidden transition-colors duration-1000 ${isDark ? 'bg-[#030303]' : 'bg-[#fcfcfc]'}`}>
-                    <motion.div
-                        animate={{ x: [0, 60, 0], y: [0, 40, 0], scale: [1, 1.15, 1] }}
-                        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                        className={`absolute -top-64 -left-32 w-[350px] md:w-[800px] h-[350px] md:h-[800px] rounded-full blur-[100px] md:blur-[180px] opacity-20 ${isDark ? 'bg-violet-800' : 'bg-violet-200'}`}
-                    />
-                    <motion.div
-                        animate={{ x: [0, -50, 0], y: [0, 80, 0], scale: [1.1, 1, 1.1] }}
-                        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-                        className={`absolute -bottom-32 -right-32 w-[300px] md:w-[700px] h-[300px] md:h-[700px] rounded-full blur-[100px] md:blur-[180px] opacity-15 ${isDark ? 'bg-fuchsia-800' : 'bg-fuchsia-200'}`}
-                    />
-                    <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
-                        style={{ backgroundImage: `radial-gradient(${isDark ? '#ffffff' : '#7c3aed'} 1.5px, transparent 1.5px)`, backgroundSize: '40px 40px' }}
+                <div className={`fixed inset-0 -z-10 overflow-hidden transition-colors duration-1000 ${isDark ? 'bg-[#0b0f19]' : 'bg-[#f6f9fc]'}`}>
+                    <div className={`absolute top-0 left-0 right-0 h-[450px] opacity-25 pointer-events-none ${isDark ? 'bg-gradient-to-b from-[#635bff]/15 to-transparent' : 'bg-gradient-to-b from-[#635bff]/5 to-transparent'}`} />
+                    <div className="absolute inset-0 opacity-[0.015] pointer-events-none"
+                        style={{ backgroundImage: `radial-gradient(${isDark ? '#ffffff' : '#0a2540'} 1.5px, transparent 1.5px)`, backgroundSize: '24px 24px' }}
                     />
                 </div>
             );
@@ -306,18 +297,18 @@
             const renderUpload = () => (
                 <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl w-full mx-auto text-center px-6 pt-12 md:pt-20">
                     <div className="mb-10">
-                        <motion.div animate={{ scale: [1, 1.05, 1], rotate: [0, 3, -3, 0] }} transition={{ duration: 6, repeat: Infinity }} className={`inline-flex p-6 md:p-8 rounded-[2rem] shadow-glow mb-8 ${isDark ? 'bg-violet-600/10 border-violet-500/20' : 'bg-white border-violet-100'} border-2`}>
-                            <SvgIcon type="layers" className="w-10 h-10 md:w-14 md:h-14" color={isDark ? "#c084fc" : "#7c3aed"} />
-                        </motion.div>
-                        <h1 className="text-4xl md:text-7xl font-black tracking-tighter mb-4 hero-text">
-                            Omni<span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-fuchsia-500">Sync</span>
+                        <div className={`inline-flex p-6 md:p-8 rounded-[2rem] mb-8 ${isDark ? 'bg-[#635bff]/10 border-[#635bff]/20' : 'bg-white border-slate-200'} border-2`}>
+                            <SvgIcon type="layers" className="w-10 h-10 md:w-14 md:h-14" color="#635bff" />
+                        </div>
+                        <h1 className="text-4xl md:text-7xl font-bold tracking-tight mb-4 hero-text">
+                            Sync<span className="text-[#635bff]">Sheet</span>
                         </h1>
-                        <p className={`text-sm md:text-xl font-medium max-w-md mx-auto ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Professional deterministic mapping hub for any data structure.</p>
+                        <p className={`text-sm md:text-xl font-medium max-w-md mx-auto ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Upload, preview, and grade assessments in real-time.</p>
                     </div>
 
                     <div className="mb-5 flex flex-wrap justify-center gap-3">
                         {[{key: 'old', label: 'Old Sheet'}, {key: 'new', label: 'New Sheet'}].map((sf) => (
-                            <button key={sf.key} onClick={() => setSheetFormat(sf.key)} className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl border-2 transition-all font-black text-[10px] md:text-xs uppercase tracking-widest ${sheetFormat === sf.key ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 border-violet-600 text-white shadow-xl shadow-violet-500/20' : (isDark ? 'bg-white/5 border-white/10 text-white/40 hover:border-white/20' : 'bg-white border-slate-100 text-slate-400 hover:border-violet-200')}`}>
+                            <button key={sf.key} onClick={() => setSheetFormat(sf.key)} className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl border-2 transition-all font-bold text-[10px] md:text-xs uppercase tracking-widest ${sheetFormat === sf.key ? 'bg-[#635bff] border-[#635bff] text-white shadow-md' : (isDark ? 'bg-white/5 border-white/10 text-white/40 hover:border-white/20' : 'bg-white border-slate-200 text-slate-500 hover:border-slate-300')}`}>
                                 <SvgIcon type={sf.key === 'new' ? 'zap' : 'database'} className="w-4 h-4" /> {sf.label}
                             </button>
                         ))}
@@ -325,21 +316,21 @@
 
                     <div className="mb-8 flex flex-wrap justify-center gap-3">
                         {['csv', 'tsv', 'xlsx'].map((fmt) => (
-                            <button key={fmt} onClick={() => setFileFormat(fmt)} className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl border-2 transition-all font-black text-[10px] md:text-xs uppercase tracking-widest ${fileFormat === fmt ? 'bg-violet-600 border-violet-600 text-white shadow-xl shadow-violet-500/20' : (isDark ? 'bg-white/5 border-white/10 text-white/40' : 'bg-white border-slate-100 text-slate-400')}`}>
+                            <button key={fmt} onClick={() => setFileFormat(fmt)} className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl border-2 transition-all font-bold text-[10px] md:text-xs uppercase tracking-widest ${fileFormat === fmt ? 'bg-[#635bff] border-[#635bff] text-white shadow-md' : (isDark ? 'bg-white/5 border-white/10 text-white/40 hover:border-white/20' : 'bg-white border-slate-200 text-slate-500')}`}>
                                 <SvgIcon type={fmt === 'xlsx' ? 'table' : 'layers'} className="w-4 h-4" /> {fmt}
                             </button>
                         ))}
                     </div>
 
-                    <motion.div whileHover={{ scale: 1.01 }} onClick={() => fileInputRef.current.click()} className={`group relative p-1.5 rounded-[3rem] md:rounded-[4rem] transition-all cursor-pointer ${isDark ? 'bg-white/5 border border-white/5 shadow-2xl' : 'bg-white shadow-3xl shadow-violet-100'}`}>
-                        <div className={`p-10 md:p-20 rounded-[2.8rem] md:rounded-[3.8rem] border-4 border-dashed transition-all flex flex-col items-center ${isDark ? 'border-white/10 group-hover:border-violet-500/50' : 'border-slate-100 group-hover:border-violet-400'}`}>
+                    <motion.div whileHover={{ scale: 1.01 }} onClick={() => fileInputRef.current.click()} className={`group relative p-1.5 rounded-[3rem] md:rounded-[4rem] transition-all cursor-pointer ${isDark ? 'bg-white/5 border border-white/5 shadow-2xl' : 'bg-white shadow-3xl shadow-slate-100 border border-slate-200'}`}>
+                        <div className={`p-10 md:p-20 rounded-[2.8rem] md:rounded-[3.8rem] border-4 border-dashed transition-all flex flex-col items-center ${isDark ? 'border-white/10 group-hover:border-[#635bff]/50' : 'border-slate-200 group-hover:border-[#635bff]/50'}`}>
                             {isParsing ? (
-                                <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}><SvgIcon type="zap" className="w-16 h-16" color="#8b5cf6" /></motion.div>
+                                <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}><SvgIcon type="zap" className="w-16 h-16" color="#635bff" /></motion.div>
                             ) : (
                                 <>
-                                    <div className="w-20 md:w-32 h-20 md:h-32 bg-gradient-to-br from-violet-600 to-fuchsia-700 rounded-[2.5rem] flex items-center justify-center shadow-3xl mb-8 group-hover:rotate-6 transition-transform"><SvgIcon type="upload" className="w-8 h-8 md:w-12 md:h-12" color="white" /></div>
-                                    <p className={`font-black text-xl md:text-4xl mb-2 ${isDark ? 'text-white' : 'text-slate-800'}`}>Ingest Source</p>
-                                    <p className={`text-[10px] md:text-sm font-bold tracking-[0.2em] uppercase ${isDark ? 'text-violet-400/50' : 'text-violet-400'}`}>{fileFormat.toUpperCase()} Mode Active</p>
+                                    <div className="w-20 md:w-32 h-20 md:h-32 bg-[#635bff] rounded-[2.5rem] flex items-center justify-center shadow-lg mb-8 group-hover:scale-105 transition-transform"><SvgIcon type="upload" className="w-8 h-8 md:w-12 md:h-12" color="white" /></div>
+                                    <p className={`font-bold text-xl md:text-4xl mb-2 ${isDark ? 'text-white' : 'text-slate-800'}`}>Upload File</p>
+                                    <p className={`text-[10px] md:text-sm font-semibold tracking-[0.2em] uppercase ${isDark ? 'text-[#635bff]/80' : 'text-[#635bff]'}`}>{fileFormat.toUpperCase()} Mode Active</p>
                                 </>
                             )}
                         </div>
@@ -354,24 +345,24 @@
                 return (
                     <div className="max-w-6xl w-full mx-auto px-4 md:px-6 py-8 md:py-12">
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
-                            <button onClick={reset} className={`flex items-center gap-3 font-black text-[10px] uppercase tracking-widest transition-all ${isDark ? 'text-white/40 hover:text-white' : 'text-slate-400 hover:text-violet-600'}`}>
-                                <SvgIcon type="arrowLeft" className="w-4 h-4" /> Reset Workspace
+                            <button onClick={reset} className={`flex items-center gap-3 font-bold text-[10px] uppercase tracking-widest transition-all ${isDark ? 'text-white/40 hover:text-white' : 'text-slate-500 hover:text-[#635bff]'}`}>
+                                <SvgIcon type="arrowLeft" className="w-4 h-4" /> Reset
                             </button>
-                            <div className={`px-6 md:px-8 py-2 md:py-3 rounded-2xl border-2 font-black text-[10px] md:text-[11px] uppercase tracking-[0.3em] w-full md:w-auto text-center ${isDark ? 'bg-violet-500/10 border-violet-500/30 text-violet-400' : 'bg-violet-50 border-violet-100 text-violet-600'}`}>
+                            <div className={`px-6 md:px-8 py-2 md:py-3 rounded-2xl border-2 font-bold text-[10px] md:text-[11px] uppercase tracking-[0.2em] w-full md:w-auto text-center ${isDark ? 'bg-[#635bff]/10 border-[#635bff]/20 text-[#635bff]' : 'bg-[#635bff]/5 border-[#635bff]/15 text-[#635bff]'}`}>
                                 {quizData[0]?.quizHeading.toUpperCase()}
                             </div>
                         </div>
 
                         <div className="flex flex-col lg:flex-row gap-8 lg:gap-14">
                             <motion.div layout className="flex-grow space-y-8">
-                                <div className={`relative p-1 rounded-[2.5rem] md:rounded-[4rem] ${isDark ? 'bg-white/5 border border-white/5' : 'bg-white shadow-3xl shadow-violet-50'}`}>
+                                <div className={`relative p-1 rounded-[2.5rem] md:rounded-[4rem] ${isDark ? 'bg-white/5 border border-white/5' : 'bg-white border border-slate-200'}`}>
                                     <div className="p-6 md:p-14 rounded-[2.3rem] md:rounded-[3.8rem] border border-white/10">
                                         <div className="flex items-center gap-4 mb-10 md:mb-16">
-                                            <span className={`px-3 py-1.5 rounded-xl font-black text-[9px] md:text-[10px] uppercase tracking-widest ${isDark ? 'bg-violet-500/20 text-violet-400' : 'bg-violet-50 text-violet-600'}`}>{q.difficulty}</span>
-                                            <div className="flex-grow h-1.5 bg-violet-500/10 rounded-full overflow-hidden">
-                                                <motion.div initial={{ width: 0 }} animate={{ width: `${((currentIdx + 1) / quizData.length) * 100}%` }} className="h-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-violet-600" />
+                                            <span className={`px-3 py-1.5 rounded-xl font-bold text-[9px] md:text-[10px] uppercase tracking-widest ${isDark ? 'bg-[#635bff]/10 border border-[#635bff]/20 text-[#635bff]' : 'bg-[#635bff]/5 border border-[#635bff]/15 text-[#635bff]'}`}>{q.difficulty}</span>
+                                            <div className="flex-grow h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                                <motion.div initial={{ width: 0 }} animate={{ width: `${((currentIdx + 1) / quizData.length) * 100}%` }} className="h-full bg-[#635bff]" />
                                             </div>
-                                            <span className={`font-mono text-xs md:text-sm font-black ${isDark ? 'text-white/20' : 'text-slate-400'}`}>{q.title}</span>
+                                            <span className={`font-mono text-xs md:text-sm font-bold ${isDark ? 'text-white/20' : 'text-slate-400'}`}>{q.title}</span>
                                         </div>
                                         <h2 className={`text-2xl md:text-5xl font-bold leading-tight mb-10 md:mb-16 ${isDark ? 'text-white' : 'text-slate-900'}`}>{q.prompt}</h2>
                                         <div className="grid gap-4 md:gap-6">
@@ -379,9 +370,9 @@
                                                 if (!choice) return null;
                                                 const isSelected = answers[currentIdx] === i;
                                                 return (
-                                                    <button key={i} onClick={() => setAnswers({ ...answers, [currentIdx]: i })} className={`group w-full text-left p-5 md:p-8 rounded-[1.8rem] md:rounded-[2.8rem] border-2 transition-all flex items-center gap-5 md:gap-8 ${isSelected ? (isDark ? 'bg-violet-600/30 border-violet-500 text-white shadow-glow' : 'bg-violet-600 border-violet-600 text-white shadow-3xl shadow-violet-200') : (isDark ? 'bg-black/40 border-white/5 text-white/50 hover:border-white/20' : 'bg-slate-50 border-slate-100 text-slate-600 hover:border-violet-200')}`}>
-                                                        <span className={`w-10 md:w-14 h-10 md:h-14 rounded-2xl md:rounded-3xl flex items-center justify-center font-black text-xl md:text-2xl transition-all ${isSelected ? 'bg-white text-violet-600' : (isDark ? 'bg-white/5 text-white/20' : 'bg-white text-slate-300 shadow-sm')}`}>{String.fromCharCode(65 + i)}</span>
-                                                        <span className="text-base md:text-2xl font-bold leading-tight">{choice}</span>
+                                                    <button key={i} onClick={() => setAnswers({ ...answers, [currentIdx]: i })} className={`group w-full text-left p-5 md:p-8 rounded-[1.8rem] md:rounded-[2.8rem] border-2 transition-all flex items-center gap-5 md:gap-8 ${isSelected ? 'bg-[#635bff]/10 border-[#635bff] text-white' : (isDark ? 'bg-black/40 border-white/5 text-white/50 hover:border-white/20' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-[#635bff]')}`}>
+                                                        <span className={`w-10 md:w-14 h-10 md:h-14 rounded-2xl md:rounded-3xl flex items-center justify-center font-bold text-xl md:text-2xl transition-all ${isSelected ? 'bg-[#635bff] text-white' : (isDark ? 'bg-white/5 text-white/20' : 'bg-white border border-slate-200 text-slate-400')}`}>{String.fromCharCode(65 + i)}</span>
+                                                        <span className={`text-base md:text-2xl font-bold leading-tight ${isSelected && !isDark ? 'text-slate-800' : ''}`}>{choice}</span>
                                                     </button>
                                                 );
                                             })}
@@ -389,22 +380,22 @@
                                     </div>
                                 </div>
                                 <div className="flex justify-between items-center px-4 md:px-14">
-                                    <button disabled={currentIdx === 0} onClick={() => setCurrentIdx(c => c - 1)} className="text-violet-500 font-black text-[11px] uppercase tracking-widest disabled:opacity-0">Back</button>
+                                    <button disabled={currentIdx === 0} onClick={() => setCurrentIdx(c => c - 1)} className="text-[#635bff] font-bold text-[11px] uppercase tracking-widest disabled:opacity-0 hover:text-[#564dc2]">Back</button>
                                     {isLast ? (
-                                        <button onClick={() => setView('results')} className="bg-gradient-to-r from-violet-600 to-fuchsia-700 px-10 md:px-20 py-4 md:py-7 rounded-[2rem] text-white font-black shadow-3xl shadow-violet-500/30 hover:scale-105 transition-transform text-sm md:text-lg">Audit Performance</button>
+                                        <button onClick={() => setView('results')} className="bg-[#635bff] hover:bg-[#564dc2] px-10 md:px-20 py-4 md:py-7 rounded-[2rem] text-white font-bold hover:scale-105 transition-transform text-sm md:text-lg">View Results</button>
                                     ) : (
-                                        <button disabled={answers[currentIdx] === undefined} onClick={() => setCurrentIdx(c => c + 1)} className="bg-violet-600 hover:bg-violet-500 px-10 md:px-20 py-4 md:py-7 rounded-[2rem] text-white font-black shadow-3xl shadow-violet-500/30 flex items-center gap-4 hover:scale-105 transition-transform text-sm md:text-lg">Continue <SvgIcon type="chevronRight" className="w-5 h-5" /></button>
+                                        <button disabled={answers[currentIdx] === undefined} onClick={() => setCurrentIdx(c => c + 1)} className="bg-[#635bff] hover:bg-[#564dc2] disabled:opacity-50 disabled:hover:scale-100 px-10 md:px-20 py-4 md:py-7 rounded-[2rem] text-white font-bold flex items-center gap-4 hover:scale-105 transition-transform text-sm md:text-lg">Continue <SvgIcon type="chevronRight" className="w-5 h-5" /></button>
                                     )}
                                 </div>
                             </motion.div>
                             <aside className="w-full lg:w-[380px] space-y-6 md:space-y-8">
-                                <div className={`p-8 md:p-10 rounded-[3rem] border-2 ${isDark ? 'bg-violet-900/10 border-violet-500/20' : 'bg-white border-violet-50 shadow-3xl shadow-violet-50'}`}>
-                                    <h4 className="text-violet-500 font-black text-[12px] uppercase tracking-[0.4em] mb-10 flex items-center gap-3"><SvgIcon type="database" className="w-5 h-5" /> Meta Mapping</h4>
+                                <div className={`p-8 md:p-10 rounded-[3rem] border-2 ${isDark ? 'bg-white/5 border-white/5' : 'bg-white border-slate-200 shadow-sm'}`}>
+                                    <h4 className="text-[#635bff] font-bold text-[12px] uppercase tracking-[0.2em] mb-10 flex items-center gap-3"><SvgIcon type="database" className="w-5 h-5" /> Metadata</h4>
                                     <div className="space-y-8">
-                                        {[{ label: 'Question Identity', value: q.title }, { label: 'Source Ingestion', value: fileFormat.toUpperCase() }, { label: 'Mapping Type', value: 'Deterministic' }].map((row, i) => (
+                                        {[{ label: 'Question', value: q.title }, { label: 'Format', value: fileFormat.toUpperCase() }, { label: 'Type', value: 'Deterministic' }].map((row, i) => (
                                             <div key={i} className="flex flex-col gap-2">
-                                                <span className={`text-[10px] font-black uppercase tracking-widest ${isDark ? 'text-white/20' : 'text-slate-400'}`}>{row.label}</span>
-                                                <span className={`text-lg font-black ${isDark ? 'text-white/90' : 'text-slate-800'}`}>{row.value}</span>
+                                                <span className={`text-[10px] font-bold uppercase tracking-widest ${isDark ? 'text-white/20' : 'text-slate-400'}`}>{row.label}</span>
+                                                <span className={`text-lg font-bold ${isDark ? 'text-white/90' : 'text-slate-800'}`}>{row.value}</span>
                                             </div>
                                         ))}
                                     </div>
@@ -424,21 +415,21 @@
 
                 return (
                     <div className="max-w-6xl w-full mx-auto space-y-16 md:space-y-24 pb-32 px-6 py-12">
-                        <motion.div initial={{ scale: 0.96, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`p-1 rounded-[4rem] md:rounded-[6rem] ${isDark ? 'bg-white/5 border border-white/5' : 'bg-white shadow-3xl shadow-violet-100'}`}>
+                        <motion.div initial={{ scale: 0.96, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`p-1 rounded-[4rem] md:rounded-[6rem] ${isDark ? 'bg-white/5 border border-white/5' : 'bg-white border border-slate-200'}`}>
                             <div className="p-10 md:p-24 text-center border border-white/10 rounded-[3.8rem] md:rounded-[5.8rem]">
-                                <div className="w-24 md:w-40 h-24 md:h-40 bg-gradient-to-tr from-violet-500 to-fuchsia-700 rounded-full mx-auto flex items-center justify-center mb-10 shadow-3xl shadow-violet-500/40 border-4 border-white/20"><SvgIcon type="award" className="w-12 h-12 md:w-16 md:h-16" color="white" /></div>
-                                <h2 className={`text-4xl md:text-8xl font-black mb-8 leading-none ${isDark ? 'text-white' : 'text-slate-900'}`}>Summary Audit</h2>
+                                <div className="w-24 md:w-40 h-24 md:h-40 bg-[#635bff] rounded-full mx-auto flex items-center justify-center mb-10 border-4 border-white/20"><SvgIcon type="award" className="w-12 h-12 md:w-16 md:h-16" color="white" /></div>
+                                <h2 className={`text-4xl md:text-8xl font-bold mb-8 leading-none ${isDark ? 'text-white' : 'text-slate-900'}`}>Results Summary</h2>
                                 <div className="flex flex-col md:flex-row justify-center gap-10 md:gap-32 my-10 md:my-20">
-                                    <div><p className="text-6xl md:text-8xl font-black text-violet-500">{finalScore}</p><p className={`text-[12px] font-black uppercase tracking-[0.5em] mt-3 ${isDark ? 'text-white/20' : 'text-slate-400'}`}>Earned Score</p></div>
-                                    <div className={`hidden md:block w-px h-32 self-center ${isDark ? 'bg-white/10' : 'bg-slate-100'}`} />
-                                    <div><p className={`text-6xl md:text-8xl font-black ${isDark ? 'text-white' : 'text-slate-200'}`}>{maxPoints}</p><p className={`text-[12px] font-black uppercase tracking-[0.5em] mt-3 ${isDark ? 'text-white/20' : 'text-slate-400'}`}>Total Potential</p></div>
+                                    <div><p className="text-6xl md:text-8xl font-bold text-[#635bff]">{finalScore}</p><p className={`text-[12px] font-bold uppercase tracking-[0.3em] mt-3 ${isDark ? 'text-white/20' : 'text-slate-400'}`}>Earned Score</p></div>
+                                    <div className={`hidden md:block w-px h-32 self-center ${isDark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                                    <div><p className={`text-6xl md:text-8xl font-bold ${isDark ? 'text-white' : 'text-slate-200'}`}>{maxPoints}</p><p className={`text-[12px] font-bold uppercase tracking-[0.3em] mt-3 ${isDark ? 'text-white/20' : 'text-slate-400'}`}>Total Potential</p></div>
                                 </div>
-                                <button onClick={reset} className="w-full md:w-auto px-16 md:px-24 py-5 md:py-8 bg-violet-600 text-white font-black rounded-[2.5rem] shadow-3xl shadow-violet-600/40 hover:scale-105 transition-transform text-sm md:text-xl">New Cycle</button>
+                                <button onClick={reset} className="w-full md:w-auto px-16 md:px-24 py-5 md:py-8 bg-[#635bff] text-white font-bold rounded-[2.5rem] hover:bg-[#564dc2] hover:scale-105 transition-transform text-sm md:text-xl">New Cycle</button>
                             </div>
                         </motion.div>
 
                         <div className="space-y-12 md:space-y-16">
-                            <h3 className={`text-3xl md:text-5xl font-black px-4 ${isDark ? 'text-white' : 'text-slate-900'}`}>Analytical Review</h3>
+                            <h3 className={`text-3xl md:text-5xl font-bold px-4 ${isDark ? 'text-white' : 'text-slate-900'}`}>Question Breakdown</h3>
 
                             {quizData.map((q, idx) => {
                                 const picked = answers[idx];
@@ -448,16 +439,16 @@
                                 const isToggledError = explanationToggles[q.id];
 
                                 return (
-                                    <motion.div key={idx} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className={`group p-8 md:p-16 rounded-[3.5rem] md:rounded-[5rem] border-2 transition-all ${isDark ? 'bg-white/5 border-white/5 hover:bg-white/10' : 'bg-white border-slate-100 shadow-3xl shadow-violet-50'}`}>
+                                    <motion.div key={idx} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className={`group p-8 md:p-16 rounded-[3.5rem] md:rounded-[5rem] border-2 transition-all ${isDark ? 'bg-white/5 border-white/5 hover:bg-white/10' : 'bg-white border-slate-200'}`}>
                                         <div className="flex flex-col md:flex-row justify-between items-start mb-12 md:mb-16 gap-8">
                                             <div className="flex gap-6 md:gap-12">
-                                                <div className={`w-16 md:w-24 h-16 md:h-24 rounded-[1.8rem] md:rounded-[2.5rem] flex items-center justify-center shrink-0 shadow-3xl ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}`}>{isCorrect ? <SvgIcon type="check" size={40} color="white" /> : <SvgIcon type="alert" size={40} color="white" />}</div>
+                                                <div className={`w-16 md:w-24 h-16 md:h-24 rounded-[1.8rem] md:rounded-[2.5rem] flex items-center justify-center shrink-0 ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}`}>{isCorrect ? <SvgIcon type="check" size={40} color="white" /> : <SvgIcon type="alert" size={40} color="white" />}</div>
                                                 <div className="flex flex-col justify-center">
                                                     <h4 className={`text-2xl md:text-3xl font-bold mb-6 leading-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>{q.prompt}</h4>
                                                     <div className="flex flex-wrap items-center gap-5">
-                                                        <span className={`text-[10px] font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-xl ${isCorrect ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500'}`}>{q.title}</span>
-                                                        <div className={`px-5 py-2.5 rounded-xl border-2 flex items-center gap-3 ${isDark ? 'bg-white/5 border-white/10 text-violet-400' : 'bg-violet-50 border-violet-100 text-violet-600'}`}>
-                                                            <SvgIcon type="hash" className="w-3 h-3" color="currentColor" /><span className="text-sm md:text-base font-black">Points Mapped: {earned}</span>
+                                                        <span className={`text-[10px] font-bold uppercase tracking-[0.2em] px-5 py-2.5 rounded-xl ${isCorrect ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500'}`}>{q.title}</span>
+                                                        <div className={`px-5 py-2.5 rounded-xl border-2 flex items-center gap-3 ${isDark ? 'bg-white/5 border-white/10 text-[#635bff]' : 'bg-slate-50 border-slate-200 text-[#635bff]'}`}>
+                                                            <SvgIcon type="hash" className="w-3 h-3" color="currentColor" /><span className="text-sm md:text-base font-bold">Points: {earned}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -469,30 +460,30 @@
                                                 if (!choice) return null;
                                                 const isMax = q.choicePoints[i] === maxVal && maxVal > 0;
                                                 const isPicked = i === picked;
-                                                let styles = isDark ? 'bg-black/20 border-white/5 text-white/40' : 'bg-slate-50 border-slate-100 text-slate-400';
-                                                if (isMax) styles = isDark ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400 font-bold' : 'bg-emerald-50 border-green-200 text-green-700 font-bold';
-                                                if (isPicked && !isMax) styles = isDark ? 'bg-rose-500/20 border-rose-500/50 text-rose-400 font-bold' : 'bg-rose-50 border-red-200 text-rose-700 font-bold';
+                                                let styles = isDark ? 'bg-black/20 border-white/5 text-white/40' : 'bg-slate-50 border-slate-200 text-slate-400';
+                                                if (isMax) styles = isDark ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400 font-bold' : 'bg-emerald-50 border-emerald-200 text-emerald-700 font-bold';
+                                                if (isPicked && !isMax) styles = isDark ? 'bg-rose-500/20 border-rose-500/50 text-rose-400 font-bold' : 'bg-rose-50 border-rose-200 text-rose-700 font-bold';
                                                 return (
                                                     <div key={i} className={`flex items-center justify-between p-5 md:p-6 rounded-[2rem] border-2 transition-all ${styles}`}>
                                                         <div className="flex items-center gap-5 md:gap-6">
-                                                            <span className={`w-10 md:w-12 h-10 md:h-12 rounded-2xl flex items-center justify-center font-black text-lg ${isMax ? 'bg-emerald-500 text-white' : (isPicked ? 'bg-rose-500 text-white' : (isDark ? 'bg-white/5' : 'bg-white'))}`}>{String.fromCharCode(65 + i)}</span>
+                                                            <span className={`w-10 md:w-12 h-10 md:h-12 rounded-2xl flex items-center justify-center font-bold text-lg ${isMax ? 'bg-emerald-500 text-white' : (isPicked ? 'bg-rose-500 text-white' : (isDark ? 'bg-white/5' : 'bg-white border border-slate-200'))}`}>{String.fromCharCode(65 + i)}</span>
                                                             <span className="text-base md:text-xl font-medium">{choice}</span>
                                                         </div>
-                                                        <span className="text-[10px] md:text-xs font-black opacity-40 uppercase tracking-widest">{q.choicePoints[i]} pts</span>
+                                                        <span className="text-[10px] md:text-xs font-bold opacity-40 uppercase tracking-widest">{q.choicePoints[i]} pts</span>
                                                     </div>
                                                 );
                                             })}
                                         </div>
 
-                                        <div className={`p-8 md:p-16 rounded-[3rem] md:rounded-[4.5rem] border-2 h-auto transition-all ${isDark ? 'bg-black/50 border-white/5' : 'bg-slate-50 border-violet-50 shadow-inner'}`}>
+                                        <div className={`p-8 md:p-16 rounded-[3rem] md:rounded-[4.5rem] border-2 h-auto transition-all ${isDark ? 'bg-black/50 border-white/5' : 'bg-slate-50 border-slate-200'}`}>
                                             <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-10 md:mb-14 gap-6">
                                                 <div className="flex items-center gap-5">
-                                                    <div className="p-3 bg-violet-500/10 rounded-2xl"><SvgIcon type="info" className="w-6 h-6" color="#a78bfa" /></div>
-                                                    <span className={`text-[10px] md:text-sm font-black uppercase tracking-[0.4em] ${isDark ? 'text-violet-400' : 'text-violet-600'}`}>{sheetFormat === 'new' ? 'Explanation' : (isToggledError ? "Analysis: Column msgIncorrect" : "Analysis: Column msgCorrect")}</span>
+                                                    <div className="p-3 bg-[#635bff]/10 rounded-2xl"><SvgIcon type="info" className="w-6 h-6" color="#635bff" /></div>
+                                                    <span className={`text-[10px] md:text-sm font-bold uppercase tracking-[0.2em] ${isDark ? 'text-[#635bff]' : 'text-[#635bff]'}`}>{sheetFormat === 'new' ? 'Explanation' : (isToggledError ? "Explanation (Incorrect)" : "Explanation (Correct)")}</span>
                                                 </div>
                                                 {sheetFormat === 'old' && (
-                                                    <button onClick={() => toggleExplanation(q.id)} className={`w-full md:w-auto flex items-center justify-center gap-4 px-8 md:px-10 py-4 md:py-5 rounded-3xl border-2 transition-all font-black text-[11px] uppercase tracking-widest ${isDark ? 'bg-white/5 border-white/10 text-white/40 hover:text-violet-400 hover:border-violet-500/50' : 'bg-white border-slate-100 text-slate-400 hover:text-violet-600 hover:border-violet-200'}`}>
-                                                        <SvgIcon type="refresh" className={`w-5 h-5 transition-transform duration-700 ${isToggledError ? 'rotate-180' : ''}`} color="currentColor" /> Swap Logic Source
+                                                    <button onClick={() => toggleExplanation(q.id)} className={`w-full md:w-auto flex items-center justify-center gap-4 px-8 md:px-10 py-4 md:py-5 rounded-3xl border-2 transition-all font-bold text-[11px] uppercase tracking-widest ${isDark ? 'bg-white/5 border-white/10 text-white/40 hover:text-[#635bff] hover:border-[#635bff]/50' : 'bg-white border-slate-200 text-slate-500 hover:text-[#635bff] hover:border-[#635bff]/50'}`}>
+                                                        <SvgIcon type="refresh" className={`w-5 h-5 transition-transform duration-700 ${isToggledError ? 'rotate-180' : ''}`} color="currentColor" /> Toggle Explanation
                                                     </button>
                                                 )}
                                             </div>
@@ -512,21 +503,20 @@
             };
 
             return (
-                <div className={`min-h-screen transition-colors duration-1000 flex flex-col relative overflow-x-hidden ${isDark ? 'selection:bg-violet-500/40 text-white' : 'selection:bg-violet-100 text-slate-900'}`}>
+                <div className={`min-h-screen transition-colors duration-1000 flex flex-col relative overflow-x-hidden ${isDark ? 'selection:bg-[#635bff]/40 text-white' : 'selection:bg-[#635bff]/10 text-slate-900'}`}>
                     <CinematicBackground theme={theme} />
                     <header className="flex justify-between items-center px-8 md:px-16 py-10 relative z-10 max-w-7xl mx-auto w-full">
                         <div className="flex items-center gap-5">
-                            <div className="w-12 md:w-16 h-12 md:h-16 bg-gradient-to-br from-violet-600 to-violet-800 rounded-3xl flex items-center justify-center shadow-3xl shadow-violet-600/40 group hover:rotate-6 transition-transform">
+                            <div className="w-12 md:w-16 h-12 md:h-16 bg-[#635bff] rounded-3xl flex items-center justify-center shadow-md">
                                 <SvgIcon type="layers" className="w-8 h-8 md:w-10 md:h-10" color="white" />
                             </div>
                             <div>
-                                <h1 className={`text-2xl md:text-4xl font-black tracking-tighter ${isDark ? 'text-white' : 'text-slate-900'}`}>Omni<span className="text-violet-600">Sync</span></h1>
-                                <p className={`text-[10px] md:text-[12px] font-black uppercase tracking-[0.5em] ${isDark ? 'text-white/20' : 'text-slate-400'}`}>Protocol v6.6</p>
+                                <h1 className={`text-2xl md:text-4xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>Sync<span className="text-[#635bff]">Sheet</span></h1>
                             </div>
                         </div>
-                        <button onClick={toggleTheme} className={`p-4 md:p-6 rounded-[2rem] border-2 transition-all hover:scale-110 active:scale-95 flex items-center gap-4 ${isDark ? 'bg-white/5 border-white/10 text-yellow-400 hover:bg-white/10' : 'bg-white border-slate-100 text-slate-600 shadow-3xl'}`}>
+                        <button onClick={toggleTheme} className={`p-4 md:p-6 rounded-[2rem] border-2 transition-all hover:scale-105 active:scale-95 flex items-center gap-4 ${isDark ? 'bg-white/5 border-white/10 text-yellow-400 hover:bg-white/10' : 'bg-white border-slate-200 text-slate-600 shadow-sm'}`}>
                             <SvgIcon type={isDark ? "sun" : "moon"} className="w-5 h-5 md:w-6 md:h-6" color="currentColor" />
-                            <span className="text-[10px] md:text-[11px] font-black uppercase tracking-[0.3em] hidden sm:inline">{isDark ? 'Light' : 'Dark'} Perspective</span>
+                            <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] hidden sm:inline">{isDark ? 'Light' : 'Dark'} Mode</span>
                         </button>
                     </header>
                     <main className="flex-grow relative z-10 w-full">
@@ -537,8 +527,8 @@
                         </AnimatePresence>
                     </main>
                     <footer className="py-16 text-center relative z-10 px-8">
-                        <div className={`inline-block px-10 md:px-16 py-5 md:py-8 rounded-full border-2 ${isDark ? 'bg-white/5 border-white/5' : 'bg-white border-slate-50 shadow-3xl'}`}>
-                            <p className={`text-[10px] md:text-[12px] font-black uppercase tracking-[0.6em] md:tracking-[1.2em] ${isDark ? 'text-white/10' : 'text-slate-300'}`}>Deterministic Schema Architect &bull; 2025</p>
+                        <div className={`inline-block px-10 md:px-16 py-5 md:py-8 rounded-full border-2 ${isDark ? 'bg-white/5 border-white/5' : 'bg-white border-slate-200 shadow-sm'}`}>
+                            <p className={`text-[10px] md:text-[12px] font-bold uppercase tracking-[0.6em] md:tracking-[0.8em] ${isDark ? 'text-white/10' : 'text-slate-300'}`}>SyncSheet &bull; 2025</p>
                         </div>
                     </footer>
                 </div>
